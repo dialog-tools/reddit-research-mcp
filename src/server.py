@@ -136,6 +136,7 @@ Reddit MCP Server - Three-Layer Architecture
 • Use fetch_multiple for 2+ subreddits (70% fewer API calls)
 • Single vector search finds semantically related communities
 • Batch operations reduce token usage
+• search_subreddit with subreddit_name "all" searches all of Reddit (site-wide)
 
 Quick Start: Read reddit://server-info for complete documentation.
 """)
@@ -438,7 +439,7 @@ def get_operation_schema(
                     "type": "string",
                     "required": True,
                     "description": "Exact subreddit name (without r/ prefix)",
-                    "tip": "Use exact name from discover_subreddits"
+                    "tip": "Use exact name from discover_subreddits, or \"all\" to search all of Reddit"
                 },
                 "query": {
                     "type": "string",
@@ -466,7 +467,8 @@ def get_operation_schema(
             },
             "examples": [] if not include_examples else [
                 {"subreddit_name": "MachineLearning", "query": "transformers", "limit": 20},
-                {"subreddit_name": "Python", "query": "async", "sort": "top", "time_filter": "month"}
+                {"subreddit_name": "Python", "query": "async", "sort": "top", "time_filter": "month"},
+                {"subreddit_name": "all", "query": "mechanical keyboard", "sort": "top", "time_filter": "year"}
             ]
         },
         "fetch_posts": {

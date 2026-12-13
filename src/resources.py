@@ -116,7 +116,7 @@ def register_resources(mcp, reddit_provider) -> None:
                 ],
                 "available_operations": {
                     "discover_subreddits": "Find communities using semantic vector search (20,000+ indexed)",
-                    "search_subreddit": "Search within a specific community",
+                    "search_subreddit": "Search within a specific community, or site-wide with subreddit_name \"all\"",
                     "fetch_posts": "Get posts from one subreddit",
                     "fetch_multiple": "Batch fetch from multiple subreddits (70% more efficient)",
                     "fetch_comments": "Get complete comment tree for deep analysis"
